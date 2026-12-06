@@ -134,12 +134,16 @@
     <ClCompile Include="Assignment3.cpp" />
     <ClCompile Include="Memory_Game.cpp" />
     <ClCompile Include="Memory_Game_UI.cpp" />
+    <ClCompile Include="Numerical_Game.cpp" />
+    <ClCompile Include="Numerical_UI.cpp" />
     <ClCompile Include="XO_Game.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="Memory_Game.h" />
     <ClInclude Include="Memory_Game_UI.h" />
+    <ClInclude Include="Numerical_Game.h" />
+    <ClInclude Include="Numerical_UI.h" />
     <ClInclude Include="XO_Game.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
