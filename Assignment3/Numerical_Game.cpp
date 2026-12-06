@@ -1,7 +1,6 @@
 #include "Numerical_Game.h"
 
-NumericalBoard::NumericalBoard()
-    : bgf::Board<int>(3, 3, BLANK)
+NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, BLANK)
 {
 }
 bool NumericalBoard::update_board(const bgf::Move<int>& move)
@@ -35,12 +34,8 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move)
 }
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const
 {
-    int playerSymbol = player.get_symbol();
-
-    auto check_line = [&](int x1, int y1,
-        int x2, int y2,
-        int x3, int y3)
-        {
+    auto check_line = [&](int x1, int y1,int x2, int y2,int x3, int y3)
+    {
             int a = board[x1][y1];
             int b = board[x2][y2];
             int c = board[x3][y3];
@@ -48,21 +43,14 @@ bool NumericalBoard::is_win(const bgf::Player<int>& player) const
             if (a == BLANK || b == BLANK || c == BLANK)
                 return false;
 
-            if (a % 2 != (playerSymbol == 1 ? 1 : 0) ||
-                b % 2 != (playerSymbol == 1 ? 1 : 0) ||
-                c % 2 != (playerSymbol == 1 ? 1 : 0))
-                return false;
-
             return (a + b + c == 15);
-        };
+    };
 
- 
     for (int i = 0; i < 3; i++)
     {
         if (check_line(i, 0, i, 1, i, 2))
             return true;
     }
-
 
     for (int j = 0; j < 3; j++)
     {
@@ -70,7 +58,6 @@ bool NumericalBoard::is_win(const bgf::Player<int>& player) const
             return true;
     }
 
-    
     if (check_line(0, 0, 1, 1, 2, 2))
         return true;
 
@@ -78,7 +65,7 @@ bool NumericalBoard::is_win(const bgf::Player<int>& player) const
         return true;
 
     return false;
-}
+} 
 bool NumericalBoard::is_draw(const bgf::Player<int>& player) const
 {
     return n_moves == 9 && !is_win(player);
@@ -91,14 +78,14 @@ bool NumericalBoard::undo_move(const bgf::Move<int>& move)
     if (!in_bounds(x, y))
         return false;
 
-    if (board[x][y] == BLANK)
+    if (board[x][y] != move.get_symbol())
         return false;
 
     board[x][y] = BLANK;
     n_moves--;
 
     return true;
-}
+} 
 std::unique_ptr<bgf::Board<int>> NumericalBoard::clone() const
 {
     return std::make_unique<NumericalBoard>(*this);
