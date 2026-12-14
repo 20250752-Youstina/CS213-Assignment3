@@ -136,7 +136,13 @@ std::optional<bgf::Move<char>> DiamondMinimaxPlayer::choose_move() {
 
     std::vector<bgf::Move<char>> candidates = sim_board->get_valid_moves(this->symbol);
     if (candidates.empty()) return std::nullopt;
-
+    
+    std::stable_sort(candidates.begin(), candidates.end(), [](const bgf::Move<char>& a, const bgf::Move<char>& b) 
+    {
+        int da = std::abs(a.get_x() - 2) + std::abs(a.get_y() - 2);
+        int db = std::abs(b.get_x() - 2) + std::abs(b.get_y() - 2);
+        return da < db;
+    });
     int best_score = std::numeric_limits<int>::min();
     std::optional<bgf::Move<char>> best_move = std::nullopt;
 
