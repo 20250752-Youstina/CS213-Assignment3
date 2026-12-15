@@ -29,3 +29,26 @@ public:
 
     unique_ptr<bgf::Board<char>> clone() const override;
 };
+
+
+
+class FourByFourAIPlayer : public bgf::Player<char> {
+
+private:
+
+    mt19937 rng{ random_device{}() };
+
+    int evaluate_board(const bgf::Board<char>& currentBoard,
+                       char opponentSymbol) const;
+
+    int minimax(bgf::Board<char>& currentBoard,
+                const bgf::Player<char>& opponent,
+                char currentSymbol,
+                int depth) const;
+
+public:
+
+    FourByFourAIPlayer(string name, char symbol);
+
+    optional<bgf::Move<char>> choose_move() override;
+};
