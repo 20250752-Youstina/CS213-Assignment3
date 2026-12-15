@@ -25,7 +25,16 @@ public:
     bool is_draw(const bgf::Player<char>& player) const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
+class FourInARowSmartAIPlayer : public bgf::Player<char> {
+private:
+    const FourInARowBoard* game_board;
 
+    int evaluate_column(int col) const;
+
+public:
+    FourInARowSmartAIPlayer(const std::string& name, char symbol, const FourInARowBoard* board);
+    std::optional<bgf::Move<char>> choose_move() override;
+};
 class FourInARowConsoleUI : public bgf::ConsoleUI<char> {
 private:
     const FourInARowBoard* board_ref;
