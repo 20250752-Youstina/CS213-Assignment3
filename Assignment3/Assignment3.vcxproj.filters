@@ -63,16 +63,28 @@
     <ClCompile Include="WordConsoleUI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="SUS_Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FourInARow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="4by4 Board.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FourByFourConsoleUI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FourByFourAI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PyramidAI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PyramidBoard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="SUS_Game.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="FourInARow.cpp">
+    <ClCompile Include="PyramidConsoleUI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -122,12 +134,6 @@
     <ClInclude Include="WordConsoleUI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="4by4 Board.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PyramidBoard.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="FiveByFive_Game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -135,6 +141,24 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FourInARow_Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="4by4 Board.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FourByFourAI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FourByFourConsoleUI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PyramidBoard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PyramidAI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PyramidConsoleUI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

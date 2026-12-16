@@ -137,6 +137,8 @@
     <ClCompile Include="FiveByFive_AI.cpp" />
     <ClCompile Include="FiveByFive_ConsoleUI.cpp" />
     <ClCompile Include="FiveByFive_Game.cpp" />
+    <ClCompile Include="FourByFourAI.cpp" />
+    <ClCompile Include="FourByFourConsoleUI.cpp" />
     <ClCompile Include="FourInARow.cpp" />
     <ClCompile Include="Infinity_ConsoleUI.cpp" />
     <ClCompile Include="Infinity_Game.cpp" />
@@ -145,7 +147,9 @@
     <ClCompile Include="Misere_Game.cpp" />
     <ClCompile Include="Numerical_Game.cpp" />
     <ClCompile Include="Numerical_UI.cpp" />
+    <ClCompile Include="PyramidAI.cpp" />
     <ClCompile Include="PyramidBoard.cpp" />
+    <ClCompile Include="PyramidConsoleUI.cpp" />
     <ClCompile Include="SUS_Game.cpp" />
     <ClCompile Include="WordConsoleUI.cpp" />
     <ClCompile Include="Word_AI.cpp" />
@@ -159,6 +163,8 @@
     <ClInclude Include="FiveByFive_AI.h" />
     <ClInclude Include="FiveByFive_ConsoleUI.h" />
     <ClInclude Include="FiveByFive_Game.h" />
+    <ClInclude Include="FourByFourAI.h" />
+    <ClInclude Include="FourByFourConsoleUI.h" />
     <ClInclude Include="FourInARow_Game.h" />
     <ClInclude Include="Infinity_ConsoleUI.h" />
     <ClInclude Include="Infinity_Game.h" />
@@ -167,7 +173,9 @@
     <ClInclude Include="Misere_Game.h" />
     <ClInclude Include="Numerical_Game.h" />
     <ClInclude Include="Numerical_UI.h" />
+    <ClInclude Include="PyramidAI.h" />
     <ClInclude Include="PyramidBoard.h" />
+    <ClInclude Include="PyramidConsoleUI.h" />
     <ClInclude Include="SUS_Game.h" />
     <ClInclude Include="WordConsoleUI.h" />
     <ClInclude Include="Word_AI.h" />
