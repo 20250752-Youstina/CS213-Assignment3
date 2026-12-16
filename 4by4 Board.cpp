@@ -1,6 +1,5 @@
 
-4by4 Board
- · CPP
+
 #include "4by4 Board.h"
 #include <limits>
  
@@ -415,4 +414,87 @@ optional<bgf::Move<char>> FourByFourAIPlayer::choose_move() {
     }
  
     return bestMove;
+}
+
+
+
+FourByFourConsoleUI::FourByFourConsoleUI()
+    : bgf::ConsoleUI<char>(3) {
+}
+
+
+array<shared_ptr<bgf::Player<char>>, 2>
+FourByFourConsoleUI::setup_players() {
+
+    array<shared_ptr<bgf::Player<char>>, 2> players;
+
+    for (int i = 0; i < 2; i++) {
+
+        char symbol = (i == 0) ? 'X' : 'O';
+
+        string label = (i == 0) ? "Player 1" : "Player 2";
+
+        string name = prompt_player_name(label);
+
+        bgf::PlayerType type = prompt_player_type(label);
+
+        if (type == bgf::PlayerType::HUMAN) {
+
+            players[i] = make_shared<bgf::Player<char>>(
+                name, symbol, bgf::PlayerType::HUMAN
+            );
+        }
+
+        else if (type == bgf::PlayerType::RANDOM) {
+
+            players[i] = make_shared<bgf::RandomPlayer<char>>(
+                name, symbol
+            );
+        }
+
+        else {
+
+            players[i] = make_shared<FourByFourAIPlayer>(
+                name, symbol
+            );
+        }
+    }
+
+    return players;
+}
+
+
+optional<bgf::Move<char>>
+FourByFourConsoleUI::get_human_move(
+    const bgf::Player<char>& player) {
+
+    int from_x, from_y;
+    int to_x, to_y;
+
+    cout << player.get_name()
+         << " (" << player.get_symbol() << ") turn\n";
+
+    cout << "Enter the row and column of the piece you want to move: ";
+
+    if (!(cin >> from_x >> from_y)) {
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        return nullopt;
+    }
+
+    cout << "Enter the destination row and column: ";
+
+    if (!(cin >> to_x >> to_y)) {
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        return nullopt;
+    }
+
+    return bgf::Move<char>(
+        to_x, to_y, player.get_symbol(), from_x, from_y
+    );
 }

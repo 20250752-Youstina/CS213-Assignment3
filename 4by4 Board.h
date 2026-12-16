@@ -52,3 +52,15 @@ public:
 
     optional<bgf::Move<char>> choose_move() override;
 };
+
+class FourByFourConsoleUI : public bgf::ConsoleUI<char> {
+
+public:
+
+    FourByFourConsoleUI();
+
+    array<shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+
+    optional<bgf::Move<char>> get_human_move(
+        const bgf::Player<char>& player) override;
+};
